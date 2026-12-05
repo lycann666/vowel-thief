@@ -1,0 +1,117 @@
+/* Vowel Thief — one stylesheet for the whole game: dark plum, gold vowels,
+   big readable letters. No web font, no network: system fonts only. */
+* { box-sizing: border-box; }
+html, body { margin: 0; min-height: 100%; }
+body {
+  background: #1b1030 radial-gradient(circle at 50% 0%, #3b1d5e 0%, #1b1030 65%);
+  color: #f5eefc;
+  font-family: "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+}
+#app { max-width: 860px; margin: 0 auto; padding: 18px 18px 40px; }
+#status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* ---- top bar ---- */
+.topbar {
+  display: flex; justify-content: space-between; align-items: center; gap: 12px;
+  flex-wrap: wrap; padding: 6px 2px 14px;
+}
+.brand { font-weight: 900; letter-spacing: 2px; font-size: 20px; color: #ffd75e; }
+.stats { display: flex; gap: 18px; font-size: 15px; color: #cfb8ec; }
+.stats b { color: #fff; }
+.hearts { color: #ff5d73; letter-spacing: 2px; }
+.hearts .lost { color: #4a355e; }
+
+/* ---- panels ---- */
+.panel {
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 215, 94, 0.35);
+  border-radius: 18px;
+  padding: 26px 30px 30px;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.45);
+}
+.kicker { letter-spacing: 3px; font-size: 13px; color: #ffd75e; margin: 0 0 6px; font-weight: 700; }
+h1 { font-size: 58px; line-height: 0.95; margin: 4px 0 12px; letter-spacing: 1px; }
+h1.good { color: #7be495; }
+h1.bad { color: #ff8a96; }
+h2 { font-size: 17px; letter-spacing: 2px; color: #ffd75e; margin: 22px 0 8px; }
+.tagline { font-size: 19px; line-height: 1.45; color: #efe6fa; margin: 0 0 8px; }
+.howto ol { margin: 0; padding-left: 22px; font-size: 16px; line-height: 1.55; }
+.howto li { margin-bottom: 7px; }
+.howto p { font-size: 16px; line-height: 1.55; margin: 6px 0; }
+.best { color: #cfb8ec; font-size: 14px; margin-top: 16px; }
+
+/* ---- round in progress ---- */
+.clue { font-size: 20px; line-height: 1.4; margin: 2px 0 18px; }
+.clue-label {
+  display: inline-block; background: #ffd75e; color: #241233; font-weight: 800;
+  font-size: 12px; letter-spacing: 2px; border-radius: 6px; padding: 3px 8px;
+  margin-right: 8px; vertical-align: 2px;
+}
+.slots { display: flex; gap: 10px; justify-content: center; margin: 10px 0 20px; flex-wrap: wrap; }
+.slot {
+  width: 62px; height: 72px; display: flex; align-items: center; justify-content: center;
+  font-size: 40px; font-weight: 900; border-radius: 12px;
+  background: #2a1846; border: 2px solid #5b3a86; color: #8f6fb8;
+}
+.slot.shown { background: #ffd75e; border-color: #ffd75e; color: #241233; }
+.slot.stolen { background: #3d1420; border-color: #ff5d73; color: #ff5d73; }
+.thief { background: rgba(0, 0, 0, 0.3); border-radius: 12px; padding: 12px 16px; margin-bottom: 14px; }
+.thief-line { display: flex; justify-content: space-between; align-items: baseline; }
+.thief-label { font-size: 13px; letter-spacing: 2px; font-weight: 700; color: #ffb3bd; }
+.thief-clock { font-size: 26px; font-weight: 900; color: #ff5d73; }
+.thief-bar { height: 10px; background: #3d1420; border-radius: 6px; margin: 8px 0 6px; overflow: hidden; }
+.thief-fill { height: 100%; background: #ff5d73; border-radius: 6px; }
+.thief-stolen { font-size: 15px; color: #cfb8ec; }
+.stolen-marks { color: #ff5d73; letter-spacing: 3px; font-size: 17px; }
+.message { font-size: 18px; font-weight: 700; min-height: 26px; margin: 10px 0 16px; text-align: center; }
+.message.good { color: #7be495; }
+.message.bad { color: #ff8a96; }
+.message.info { color: #cfb8ec; }
+.letters { display: flex; flex-wrap: wrap; gap: 7px; justify-content: center; }
+.key {
+  width: 46px; height: 46px; font-size: 19px; font-weight: 800; cursor: pointer;
+  border-radius: 9px; border: 2px solid #5b3a86; background: #2a1846; color: #f5eefc;
+}
+.key:hover { border-color: #ffd75e; }
+.key.vowel-key { background: #4d3a10; border-color: #ffd75e; color: #ffd75e; }
+.key.right { background: #1e5c33; border-color: #7be495; color: #7be495; }
+.key.wrong { background: #4d1420; border-color: #5a2230; color: #6e4a52; text-decoration: line-through; }
+.hint { text-align: center; color: #a98fd0; font-size: 14px; margin: 12px 0 0; }
+.word-guess {
+  display: flex; gap: 10px; align-items: center; justify-content: center;
+  margin-top: 20px; flex-wrap: wrap;
+}
+.word-guess label { font-size: 16px; font-weight: 700; }
+.word-guess input {
+  font-size: 20px; font-weight: 800; letter-spacing: 3px; text-transform: uppercase;
+  padding: 10px 14px; width: 260px; border-radius: 10px; border: 2px solid #ffd75e;
+  background: #241233; color: #fff; outline: none;
+}
+.word-guess input:focus { box-shadow: 0 0 0 3px rgba(255, 215, 94, 0.4); }
+
+/* ---- buttons, round end, game over ---- */
+.big-btn {
+  display: block; margin: 24px auto 0; padding: 15px 30px; font-size: 19px; font-weight: 900;
+  letter-spacing: 1px; cursor: pointer; border: none; border-radius: 12px;
+  background: #ffd75e; color: #241233; box-shadow: 0 6px 0 #b8912a;
+}
+.big-btn:active { transform: translateY(4px); box-shadow: 0 2px 0 #b8912a; }
+.big-btn.small { margin: 0; padding: 12px 20px; font-size: 16px; }
+.end-panel { text-align: center; }
+.big-word { font-size: 46px; font-weight: 900; letter-spacing: 8px; color: #ffd75e; margin: 6px 0; }
+.score-box { max-width: 460px; margin: 18px auto 6px; text-align: left; }
+.score-row {
+  display: flex; justify-content: space-between; font-size: 17px;
+  padding: 7px 2px; border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+}
+.score-row.total { font-size: 20px; font-weight: 800; border-bottom: none; color: #ffd75e; }
+.total-score { font-size: 18px; margin: 14px 0 0; }
+.final-score { font-size: 84px; font-weight: 900; color: #ffd75e; margin: 4px 0; line-height: 1; }
+.title-panel { padding: 18px 30px 20px; }
+.title-panel h1 { font-size: 54px; margin: 2px 0 8px; }
+.title-panel .tagline { font-size: 17px; }
+.title-panel h2 { margin: 14px 0 6px; }
+.title-panel .howto ol { font-size: 15px; line-height: 1.5; }
+.title-panel .howto li { margin-bottom: 5px; }
+.title-panel .howto p { font-size: 15px; line-height: 1.5; margin: 4px 0; }
+.title-panel .big-btn { margin-top: 16px; }
