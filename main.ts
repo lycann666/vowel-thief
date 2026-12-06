@@ -28,7 +28,7 @@ import {
   readSync,
   writeFileSync,
 } from 'node:fs';
-import { join } from 'node:path';
+import { basename, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
   DOSSIER_MAX_BYTES,
@@ -64,12 +64,16 @@ handIn();
 /** Copy the game and its screenshots out, then write the dossier. */
 function handIn(): void {
   mkdirSync(outputDir, { recursive: true });
-  cpSync(join(repoRoot, 'game'), join(outputDir, 'game'), { recursive: true });
+  cpSync(join(repoRoot, 'game'), join(outputDir, 'game'), {
+    recursive: true,
+    filter: skipDotfiles,
+  });
 
   mkdirSync(join(outputDir, 'screenshots'), { recursive: true });
   if (existsSync(join(repoRoot, 'screenshots'))) {
     cpSync(join(repoRoot, 'screenshots'), join(outputDir, 'screenshots'), {
       recursive: true,
+      filter: skipDotfiles,
     });
   }
 
@@ -87,6 +91,18 @@ function handIn(): void {
 }
 
 // ---- dossier refusals: the same check, in every make.fun game kit ----
+
+/**
+ * A cpSync filter that keeps dotfiles out of the output folder. The
+ * grader rejects any output path whose parts do not start with a letter,
+ * a digit or _, so a placeholder such as screenshots/.gitkeep (or a stray
+ * .DS_Store) copied into /output fails the grade run even though the
+ * dossier itself ignores dotfiles. The copy roots themselves
+ * ("game", "screenshots") never start with a dot, so they always pass.
+ */
+function skipDotfiles(src: string): boolean {
+  return !basename(src).startsWith('.');
+}
 
 /**
  * Every refusal buildDossier would make of `dir` under `caps`, one line
